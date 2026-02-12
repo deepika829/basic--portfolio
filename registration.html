@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reg. FORM</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: black;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      h1 {
+        text-align: center;
+        font-size: 38px;
+        font-weight: 900;
+        color: #ffffff;
+        background: linear-gradient(90deg, #2c5364);
+        border: 3px solid #4a90e2;
+        width: 520px;
+        margin: 30px auto;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 2px 4px 30px rgb(0, 157, 255);
+      }
+
+      form {
+        width: 520px;
+        margin: 0px auto;
+        border-radius: 20px;
+        padding: 10px;
+      }
+
+      fieldset {
+        border: 3px solid #4a90e2;
+        border-radius: 25px;
+        padding: 30px;
+        padding-right: 70px;
+        background: linear-gradient(
+          120deg,
+          rgba(26, 26, 46, 0.95),
+          rgba(22, 33, 62, 0.95)
+        );
+      }
+
+      legend {
+        color: #ffffff;
+        font-weight: 900;
+        font-size: 20px;
+        padding: 8px 25px;
+        background: linear-gradient(90deg, #0378ff, #05386b);
+        border-radius: 15px;
+        border: 2px solid #5ca3e6;
+      }
+
+      table {
+        width: 100%;
+      }
+
+      td {
+        padding: 12px 8px;
+      }
+
+      label {
+        color: #ffd500;
+        font-weight: 900;
+        font-size: 15px;
+      }
+
+      input,
+      textarea,
+      select {
+        border-radius: 5px;
+        padding: 15px;
+        font-size: 15px;
+        font-weight: 800;
+      }
+
+      input:required {
+        border: 2px solid red;
+      }
+
+      input:optional {
+        border: 3px dotted green;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        background-color: #05386b;
+        box-shadow: 3px 4px 20px rgb(217, 255, 0);
+      }
+
+      input + p {
+        display: none;
+        background-color: rgb(6, 252, 6);
+        width: 250px;
+        margin-top: 10px;
+        padding: 10px;
+        border-radius: 10px;
+        font-weight: 500;
+      }
+
+      input:focus + p {
+        display: block;
+      }
+
+      input[type="radio"] {
+        height: 20px;
+        width: 20px;
+        border-radius: 50%;
+      }
+
+      input[type="radio"]:checked {
+        height: 40px;
+        width: 40px;
+      }
+      input[type="radio"]:checked + label {
+        font-size: 20px;
+        color: aquamarine;
+      }
+
+      input[type="email"] ~ img {
+        height: 20px;
+        display: none;
+      }
+
+      input[type="email"]:invalid ~ .invalid {
+        display: inline;
+      }
+
+      input[type="email"]:valid ~ .valid {
+        display: inline;
+      }
+
+      label {
+        margin-right: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Course Reg. form</h1>
+    <form style="width: 550px">
+      <fieldset>
+        <legend>Personal Details</legend>
+        <table>
+          <tr>
+            <td><label for="firstname">First Name</label></td>
+            <td>
+              <input
+                name="fname"
+                type="text"
+                placeholder="Eg:Deepika"
+                maxlength="25"
+                minlength="2"
+                required
+              />
+              <p>Enter your Name</p>
+            </td>
+          </tr>
+          <tr>
+            <td><label for="surname">Surname</label></td>
+            <td>
+              <input type="text" placeholder="D" optional />
+              <p>Enter your S.Name</p>
+            </td>
+          </tr>
+          <tr>
+            <td><label for="mobnum">Mobile number</label></td>
+            <td>
+              <input type="tel" placeholder="+91 1234567890" required />
+              <p>Enter your 10-digit mob num</p>
+            </td>
+          </tr>
+          <tr>
+            <td><label for="email">Email</label></td>
+            <td>
+              <input
+                name="email"
+                type="email"
+                placeholder="deepika@gmail.com"
+                required
+              />
+              <p>Enter your valid email id</p>
+              <img class="invalid" src="/form/no.png" alt="invalid" />
+              <img class="valid" src="/form/checkmark.png" alt="valid" />
+            </td>
+          </tr>
+          <tr>
+            <td><label for="password">Password</label></td>
+            <td>
+              <input
+                type="password"
+                placeholder="include atleast 1 UC, 1 LC, 1 Spl, 1 Num"
+                required
+              />
+              <p>Enter your password include 1 UC,1 LC,1 spl,1 Num</p>
+            </td>
+          </tr>
+          <tr>
+            <td><label for="Cpassword ">Conform Password</label></td>
+            <td>
+              <input type="password" optional />
+              <p>Please match the above password</p>
+            </td>
+          </tr>
+          <tr>
+            <td><label for="dob">DOB</label></td>
+            <td><input type="date" /></td>
+          </tr>
+          <tr>
+            <td><label for="gender">Gender</label></td>
+            <td>
+              <input name="gender" type="radio" value="MALE" id="male" />
+              <label for="male">Male</label>
+
+              <input name="gender" type="radio" value="FEMALE" id="female" />
+              <label for="female">Female</label>
+
+              <input name="gender" type="radio" value="CUSTOM" />
+              <label for="Custom">Custom</label>
+            </td>
+          </tr>
+          <tr>
+            <td><label for="country">Select Country</label></td>
+            <td>
+              <select>
+                <option value="">---Select Country---</option>
+                <option value="INDIA">INDIA</option>
+                <option value="USA">USA</option>
+                <option value="UK">UK</option>
+              </select>
+            </td>
+          </tr>
+
+          <tr>
+            <td><label for="pic">Upload Picture</label></td>
+            <td><input type="file" multiple /></td>
+          </tr>
+        </table>
+      </fieldset>
+      <br />
+      <br />
+      <label for="">Give Your Feedback</label>
+      <textarea
+        style="resize: none"
+        rows="5"
+        cols="40"
+        name="feedback"
+        id=""
+      ></textarea>
+      <br />
+
+      <input type="reset" />
+      <input type="Submit" />
+    </form>
+  </body>
+</html>
